@@ -575,8 +575,10 @@ function checkQuiz(inst) {
 const SLOTCOL = { ".": "#2e2824", h: "#fbbf24", s: "#4ade80", x: "#ff5c5c" };
 function renderPanels(f) {
   const el = $("tab-panels"); if (!el.classList.contains("on")) return;
-  const key = `${f.wp}|${f.sl}`; if (S.panelKey === key) return; S.panelKey = key;
-  const rows = S.meta.panels.map((p) => { const o = ORDERS.find((x) => x.id === p.order); return `<tr><td>${p.id + 1}</td><td>${esc(o.name)}</td><td>${slotsOf(o).length}</td><td>${p.state === "missing" ? "missing" : p.dest ? (p.dest === "ok" ? "dispatched" : "rework") : ""}</td></tr>`; }).join("");
+  const outAt = (p) => S.events.find((e) => e.text.startsWith(`operator: panel ${p.id + 1} onto`))?.t ?? Infinity, missAt = S.events.find((e) => /missing at the infeed/.test(e.text))?.t ?? Infinity;
+  const done = S.meta.panels.map((p) => (S.t >= outAt(p) ? (p.dest === "ok" ? "dispatched" : "rework") : p.state === "missing" && S.t >= missAt ? "missing" : ""));
+  const key = `${f.wp}|${f.sl}|${done.join()}`; if (S.panelKey === key) return; S.panelKey = key;
+  const rows = S.meta.panels.map((p, i) => { const o = ORDERS.find((x) => x.id === p.order); return `<tr><td>${p.id + 1}</td><td>${esc(o.name)}</td><td>${slotsOf(o).length}</td><td>${done[i]}</td></tr>`; }).join("");
   let svg = `<div class="dim">no enclosure at the work stop</div>`;
   if (f.wp >= 0) {
     const p = S.meta.panels[f.wp], o = ORDERS.find((x) => x.id === p.order), sl = slotsOf(o), sc = 1100, X = (lx) => 20 + (lx - ENC.start) * sc;
