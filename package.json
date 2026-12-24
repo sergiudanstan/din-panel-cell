@@ -1,6 +1,6 @@
 {
   "name": "din-panel-cell",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Browser demo of a DIN-rail panel assembly cell: Epson T3 SCARA with a gripper and press snapping FabKit devices onto the rails of a wall enclosure, gravity feeders, conveyor stops, smart camera, live ISO 1219 diagram",
   "license": "MIT",

@@ -1,5 +1,11 @@
 # DIN-rail panel assembly cell — Epson T3, gravity feeders, conveyor stops and a smart camera
 
+[![CI](https://github.com/sergiudanstan/din-panel-cell/actions/workflows/ci.yml/badge.svg)](https://github.com/sergiudanstan/din-panel-cell/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/sergiudanstan/din-panel-cell/actions/workflows/codeql.yml/badge.svg)](https://github.com/sergiudanstan/din-panel-cell/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/sergiudanstan/din-panel-cell/badge)](https://scorecard.dev/viewer/?uri=github.com/sergiudanstan/din-panel-cell)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+
 Interactive browser demo of a robotic panel assembly cell on a 1.6 × 0.8 m table: an **Epson T3-401S** takes DIN-rail devices
 (FabKit MCB 1P, MCB 3P, contactor, motor protection breaker and 24 V power supply) from five **gravity feeders with pneumatic
 escapements** and snaps them onto the two TS35 rails of a FabKit **wall enclosure 600 × 500 × 210** according to the panel order.
@@ -9,7 +15,23 @@ smart camera** compares both rails with the order before the panel leaves; NG pa
 Air and electrical views, live ISO 1219 diagram, P&ID, PLC and robot I/O, SPEL+ listing, a live rail layout per panel, quiz, run log
 and six runs with faults.
 
-**Live:** https://sergiudanstan.github.io/din-panel-cell/
+**[Launch the panel assembly demo](https://sergiudanstan.github.io/din-panel-cell/)** · [Releases](https://github.com/sergiudanstan/din-panel-cell/releases) · [Third-party assets](THIRD_PARTY_NOTICES.md)
+
+> Educational browser simulation. The pneumatic and electrical diagrams, PLC I/O, robot listing, virtual safety devices and fault runs are teaching models. They are not certified wiring or control specifications, supply-chain approvals or physical machine safety validation.
+
+## Process overview
+
+```mermaid
+flowchart LR
+  A[Enclosure infeed] --> B[Positioned work station]
+  C[Device feeders] --> D[Simulated SCARA]
+  D --> B
+  B --> E[Vision check]
+  E -->|Pass| F[Dispatch]
+  E -->|Fail| G[Rework]
+```
+
+## Quick start
 
 Locally: open `Open demo.command` (macOS), or run `python3 -m http.server 8768 --bind 127.0.0.1` in this folder and visit
 http://127.0.0.1:8768/. Tests: `npm ci --ignore-scripts && npm test && npm run test:smoke` (see CONTRIBUTING.md).
